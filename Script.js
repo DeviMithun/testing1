@@ -1,4 +1,64 @@
-// buy@home - Complete E-commerce Application Frontend
+const BASE_URL = "https://your-backend-url.onrender.com";
+
+// Register
+function register() {
+    let username = document.getElementById("regUser").value;
+    let password = document.getElementById("regPass").value;
+
+    if (!username || !password) {
+        alert("All fields required");
+        return;
+    }
+
+    fetch(`${BASE_URL}/register`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ username, password })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(() => alert("Server error"));
+}
+
+// Login
+function login() {
+    let username = document.getElementById("loginUser").value;
+    let password = document.getElementById("loginPass").value;
+
+    if (!username || !password) {
+        alert("Enter credentials");
+        return;
+    }
+
+    fetch(`${BASE_URL}/login`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ username, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("message").innerText = data.message;
+    })
+    .catch(() => alert("Server error"));
+}
+
+// Add to Cart
+function addToCart(product) {
+    fetch(`${BASE_URL}/add-to-cart`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ product })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message));
+}
+
+// Checkout
+function checkout() {
+    fetch(`${BASE_URL}/checkout`)
+    .then(res => res.json())
+    .then(data => alert(data.message));
+}// buy@home - Complete E-commerce Application Frontend
 // This file works with the backend API
 
 const { useState, useEffect, createContext, useContext } = React;
